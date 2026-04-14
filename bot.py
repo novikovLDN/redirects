@@ -104,7 +104,7 @@ async def run_bot(token: str, name: str, dp: Dispatcher) -> None:
 
 async def main() -> None:
     tokens: list[tuple[str, str]] = []
-    for i in range(1, 7):
+    for i in range(1, 9):
         env_name = f"BOT_TOKEN_{i}"
         token = os.environ.get(env_name)
         if token:
@@ -113,7 +113,7 @@ async def main() -> None:
             logger.warning(f"{env_name} not set, skipping")
 
     if not tokens:
-        logger.error("No bot tokens found. Set BOT_TOKEN_1 ... BOT_TOKEN_6 env vars.")
+        logger.error("No bot tokens found. Set BOT_TOKEN_1 ... BOT_TOKEN_8 env vars.")
         return
 
     logger.info(f"Found {len(tokens)} bot token(s)")

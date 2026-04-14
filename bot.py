@@ -45,6 +45,20 @@ MESSAGE_TEXT = (
 
 BUTTON_URL = "https://t.me/atlassecure_bot?start=ref_UEGJ3A"
 
+# Description shown when user opens bot chat for the first time (before /start)
+BOT_DESCRIPTION = (
+    "🚀 VPN с обходом РКН замедлений прямо в Telegram!\n"
+    "\n"
+    "• Много серверов\n"
+    "• Безлимитный Тариф\n"
+    "• Выгодная Цена\n"
+    "\n"
+    "Нажми Start чтобы узнать больше 👇"
+)
+
+# Short "About" text shown in the bot's profile
+BOT_SHORT_DESCRIPTION = "🚀 VPN с обходом РКН замедлений — быстро, безлимитно, выгодно!"
+
 KEYBOARD = InlineKeyboardMarkup(
     inline_keyboard=[
         [InlineKeyboardButton(text="Перейти 🚀", url=BUTTON_URL)]
@@ -67,10 +81,21 @@ def create_dispatcher() -> Dispatcher:
     return dp
 
 
+async def setup_bot_profile(bot: Bot) -> None:
+    """Set bot description and about text via Telegram API."""
+    try:
+        await bot.set_my_description(description=BOT_DESCRIPTION)
+        await bot.set_my_short_description(short_description=BOT_SHORT_DESCRIPTION)
+        logger.info(f"Bot profile updated successfully")
+    except Exception as e:
+        logger.warning(f"Failed to update bot profile: {e}")
+
+
 async def run_bot(token: str, name: str, dp: Dispatcher) -> None:
     bot = Bot(token=token)
     bot_info = await bot.me()
     logger.info(f"Starting bot: {bot_info.username} ({name})")
+    await setup_bot_profile(bot)
     try:
         await dp.start_polling(bot, polling_timeout=30)
     finally:
